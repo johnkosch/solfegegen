@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solfege Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 60px;
+        }
+
+        #result {
+            margin: 30px auto;
+            font-size: 28px;
+            line-height: 1.8;
+        }
+
+        button {
+            font-size: 20px;
+            padding: 12px 24px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Solfege Generator</h1>
+    <h2>Practice Solfege ID with a friend!</h2>
+
+    <div id="result">
+        <div><strong>Tonic:</strong> <span id="tonic">—</span></div>
+        <div><strong>Mode:</strong> <span id="mode">—</span></div>
+        <div><strong>Register:</strong> <span id="register">—</span></div>
+        <div><strong>Solfege:</strong> <span id="solfege">—</span></div>
+    </div>
+
+    <button onclick="generate()">Generate</button>
+
+    <script>
+        const tonics = [
+            "C", "C#", "D", "Eb", "E", "F",
+            "F#", "G", "Ab", "A", "Bb", "B"
+        ];
+
+        const modes = [
+            "major", "minor"
+        ];
+
+        const registers = [
+            "high", "middle", "low"
+        ];
+
+        const majorSolfege = [
+            "Do Re Fa",
+            "Do Re Sol",
+            "Do Re Ti",
+            "Do Mi Re",
+            "Do Mi Fa",
+            "Do Fa Mi",
+            "Do Fa Sol",
+            "Do Sol Fa",
+            "Do Sol La",
+            "Do La Sol",
+            "Do La Ti",
+            "Do Ti Re",
+            "Do Ti Mi",
+            "Do Ti Sol",
+            "Re Do Mi",
+            "Re Do Fa",
+            "Re Do Sol",
+            "Re Do La",
+            "Re Mi Do",
+            "Re Mi Sol",
+            "Re Fa Mi",
+            "Re Fa Sol",
+            "Re Ti Do",
+            "Mi Re Fa",
+            "Mi Re Sol",
+            "Mi Fa Do",
+            "Mi Fa Re",
+            "Mi Sol Fa",
+            "Mi Sol La",
+            "Mi La Sol",
+            "Mi Ti Do",
+            "Mi Do Re",
+            "Mi Do Ti",
+            "Fa Re Do",
+            "Fa Re Mi",
+            "Fa Mi Do",
+            "Fa Mi Sol",
+            "Fa Mi La",
+            "Fa Mi Ti",
+            "Fa Sol Do",
+            "Fa Sol Re",
+            "Fa Sol Mi",
+            "Fa Sol Ti",
+            "Fa La Sol",
+            "Fa Do Re",
+            "Fa Do Ti",
+            "Sol Re Do",
+            "Sol Re Mi",
+            "Sol Mi Re",
+            "Sol Mi Fa",
+            "Sol La Do",
+            "Sol Ti Do",
+            "Sol Do Re",
+            "Sol Do Ti",
+            "La Fa Sol",
+            "La Sol Do",
+            "La Sol Re",
+            "La Sol Mi",
+            "La Sol Ti",
+            "La Do Re",
+            "La Do Ti",
+            "Ti Re Do",
+            "Ti Do Mi",
+            "Ti Do Fa",
+            "Ti Do Sol",
+            "Ti Do La"
+        ];
+
+        const minorSolfege = [
+            "Do Re Fa",
+            "Do Re Sol",
+            "Do Re Ti",
+            "Do Me Re",
+            "Do Me Fa",
+            "Do Fa Me",
+            "Do Fa Sol",
+            "Do Sol Fa",
+            "Do Sol Le",
+            "Do Le Sol",
+            "Do Ti Re",
+            "Do Ti Sol",
+            "Re Do Me",
+            "Re Do Fa",
+            "Re Do Sol",
+            "Re Do Le",
+            "Re Me Do",
+            "Re Me Sol",
+            "Re Fa Me",
+            "Re Fa Sol",
+            "Re Ti Do",
+            "Me Re Fa",
+            "Me Re Sol",
+            "Me Fa Do",
+            "Me Fa Re",
+            "Me Sol Fa",
+            "Me Sol Le",
+            "Me Le Sol",
+            "Me Do Re",
+            "Me Do Ti",
+            "Fa Re Do",
+            "Fa Re Me",
+            "Fa Me Do",
+            "Fa Me Sol",
+            "Fa Me Le",
+            "Fa Sol Do",
+            "Fa Sol Re",
+            "Fa Sol Me",
+            "Fa Sol Ti",
+            "Fa Le Sol",
+            "Fa Do Re",
+            "Fa Do Ti",
+            "Sol Re Do",
+            "Sol Re Me",
+            "Sol Me Re",
+            "Sol Me Fa",
+            "Sol Le Do",
+            "Sol Ti Do",
+            "Sol Do Re",
+            "Sol Do Ti",
+            "Le Fa Sol",
+            "Le Sol Do",
+            "Le Sol Re",
+            "Le Sol Me",
+            "Le Sol Ti",
+            "Le Do Re",
+            "Le Do Ti",
+            "Ti Re Do",
+            "Ti Do Me",
+            "Ti Do Fa",
+            "Ti Do Sol",
+            "Ti Do Le"
+        ];
+
+        function randomItem(array) {
+            return array[Math.floor(Math.random() * array.length)];
+        }
+
+        function generate() {
+            // Generate tonic
+            const tonic = randomItem(tonics);
+
+            // Generate mode
+            const mode = randomItem(modes);
+
+            // Generate register
+            const register = randomItem(registers);
+
+            // Generate solfege based on mode
+            let solfege;
+
+            if (mode === "major") {
+                solfege = randomItem(majorSolfege);
+            } else {
+                solfege = randomItem(minorSolfege);
+            }
+
+            // Display results
+            document.getElementById("tonic").textContent = tonic;
+            document.getElementById("mode").textContent = mode;
+            document.getElementById("register").textContent = register;
+            document.getElementById("solfege").textContent = solfege;
+        }
+    </script>
+
+</body>
+</html>
